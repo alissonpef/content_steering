@@ -1,309 +1,213 @@
 <a id="readme-top"></a>
 
-<!-- ESCUDOS DO PROJETO -->
+<!-- PROJECT SHIELDS -->
+<div align="center">
+
 [![Contributors][contributors-shield]][contributors-url]
 [![Forks][forks-shield]][forks-url]
 [![Stargazers][stars-shield]][stars-url]
 [![Issues][issues-shield]][issues-url]
-[![MIT License][license-shield]][license-url]
+[![License: MIT][license-shield]][license-url]
 [![LinkedIn][linkedin-shield]][linkedin-url]
 
-<!-- LOGOTIPO DO PROJETO -->
+</div>
+
+<!-- PROJECT HEADER -->
 <br />
 <div align="center">
-  <a href="https://github.com/alissonpef/content_steering">
-    <img src="assets/logo.png" alt="Logo" width="120" height="120">
-  </a>
+  <h1>DASH Content Steering</h1>
 
-  <h3 align="center">Content Steering com Aprendizado por Reforço (DASH)</h3>
+  <p>
+    <strong>MPEG-DASH Content Steering server and Kubernetes testbed implementing multi-armed bandit and RL CDN selection strategies.</strong>
+  </p>
 
-  <p align="center">
-    Ambiente de simulação nativo em Kubernetes para avaliação de estratégias de Content Steering em streaming de vídeo DASH utilizando algoritmos de Aprendizado por Reforço sob latências de rede reais.
-    <br />
-    <a href="https://github.com/alissonpef/content_steering"><strong>Explore a documentação »</strong></a>
-    <br />
-    <br />
-    <a href="https://www.youtube.com/watch?v=HVMiex63daY">Ver Demonstração</a>
+  <p>
+    <a href="#about-the-project">About</a>
     &middot;
-    <a href="https://github.com/alissonpef/content_steering/issues/new?labels=bug&template=bug-report---.md">Reportar Bug</a>
+    <a href="#built-with">Tech Stack</a>
     &middot;
-    <a href="https://github.com/alissonpef/content_steering/issues/new?labels=enhancement&template=feature-request---.md">Solicitar Recurso</a>
+    <a href="#getting-started">Getting Started</a>
+    &middot;
+    <a href="#usage">Usage</a>
+    &middot;
+    <a href="#project-structure">Project Structure</a>
   </p>
 </div>
 
-<!-- ÍNDICE -->
+<!-- TABLE OF CONTENTS -->
 <details>
-  <summary>Índice</summary>
+  <summary><strong>Table of Contents</strong></summary>
   <ol>
     <li>
-      <a href="#sobre-o-projeto">Sobre O Projeto</a>
+      <a href="#about-the-project">About The Project</a>
       <ul>
-        <li><a href="#construído-com">Construído Com</a></li>
+        <li><a href="#built-with">Built With</a></li>
       </ul>
     </li>
     <li>
-      <a href="#começando">Começando</a>
+      <a href="#getting-started">Getting Started</a>
       <ul>
-        <li><a href="#pré-requisitos">Pré-requisitos</a></li>
-        <li><a href="#instalação">Instalação</a></li>
+        <li><a href="#prerequisites">Prerequisites</a></li>
+        <li><a href="#installation">Installation</a></li>
       </ul>
     </li>
-    <li><a href="#arquitetura">Arquitetura</a></li>
-    <li><a href="#uso">Uso</a></li>
-    <li><a href="#pipeline-de-análise">Pipeline de Análise</a></li>
-    <li><a href="#contribuindo">Contribuindo</a></li>
-    <li><a href="#licença">Licença</a></li>
-    <li><a href="#contato">Contato</a></li>
-    <li><a href="#agradecimentos">Agradecimentos</a></li>
+    <li><a href="#usage">Usage</a></li>
+    <li><a href="#project-structure">Project Structure</a></li>
+    <li><a href="#contributing">Contributing</a></li>
+    <li><a href="#license">License</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ol>
 </details>
 
-<!-- SOBRE O PROJETO -->
-## Sobre O Projeto
+---
 
-[![Captura de Tela do Produto][product-screenshot]](https://github.com/alissonpef/content_steering)
+## About The Project
 
-Este projeto simula o mecanismo de **Content Steering** em streaming adaptativo DASH usando múltiplas estratégias de decisão inteligente. O objetivo principal é treinar e avaliar algoritmos de Aprendizado por Reforço (como Multi-Armed Bandits e PPO) para selecionar dinamicamente a melhor fonte de entrega (CDN) com base nas flutuações de latência, jitter e bufferbloat em tempo real.
+DASH Content Steering implements a FastAPI steering server compliant with the MPEG-DASH Content Steering specification. It dynamically ranks and assigns delivery nodes (`PRIORITY` lists) per client session using eight selectable algorithms: `epsilon_greedy`, `ucb1`, `linucb`, `thompson_sampling`, `ppo_hybrid`, `random`, `round_robin`, and `best`.
 
-Principais recursos:
-* **Servidor de Steering em FastAPI** contendo as estratégias:
-  * `epsilon_greedy` (MAB clássico)
-  * `ucb1` (Upper Confidence Bound)
-  * `linucb` (Contextual Bandit)
-  * `thompson_sampling` (Contextual Thompson Sampling)
-  * `ppo_hybrid` (Algoritmo de política híbrida para bitrate + steering)
-  * `round_robin`, `random`, `no_steering` e `oracle_best_choice` (baselines)
-* **Ambiente Kubernetes nativo (Kind)** para emulação e isolamento de rede real entre os pods.
-* **3 servidores de cache simulados (Delivery Nodes)** usando Caddy para entrega local via HTTPS.
-* **Pipeline automatizado de testes** com orquestração via Playwright em navegadores Headless.
-* **Módulo completo de análise** para agregação de logs e geração de gráficos estatísticos com qualidade de publicação.
+The repository includes a Kubernetes (`kind`) deployment with NGINX gateway and delivery nodes, a `dash.js` browser client with real-time telemetry charts, a network condition emulator, and automated Playwright experiment runners (`scripts/run_all.py`) with CSV log aggregation and Matplotlib/Seaborn plotting scripts.
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+![DASH Content Steering Architecture](assets/content_steering.png)
 
-### Construído Com
+### Built With
 
-Abaixo estão listadas as tecnologias e ferramentas utilizadas para construir este ecossistema:
+- [![Python][python-shield]][python-url]
+- [![FastAPI][fastapi-shield]][fastapi-url]
+- [![Kubernetes][k8s-shield]][k8s-url]
+- [![Docker][docker-shield]][docker-url]
+- [![Playwright][playwright-shield]][playwright-url]
+- [![pytest][pytest-shield]][pytest-url]
+- [![Ruff][ruff-shield]][ruff-url]
 
-* [![Python][Python-shield]][Python-url]
-* [![FastAPI][FastAPI-shield]][FastAPI-url]
-* [![Kubernetes][Kubernetes-shield]][Kubernetes-url]
-* [![Docker][Docker-shield]][Docker-url]
-* [![Playwright][Playwright-shield]][Playwright-url]
-* [![Nginx][Nginx-shield]][Nginx-url]
-* [![Caddy][Caddy-shield]][Caddy-url]
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+---
 
-<!-- COMEÇANDO -->
-## Começando
+## Getting Started
 
-Siga as instruções a seguir para configurar e executar a simulação localmente no seu ambiente de desenvolvimento.
+### Prerequisites
 
-### Pré-requisitos
+- Python 3.14+ and `uv`
+- Docker, `kind`, and `kubectl` (for Kubernetes testbed experiments)
 
-Para rodar este simulador, você precisará de:
-* **Sistema Operacional**: Linux (recomendado Ubuntu/Debian) ou WSL2 no Windows.
-* **Gerenciador de Dependências Python**: `uv` instalado localmente.
-  ```sh
-  curl -LsSf https://astral.sh/uv/install.sh | sh
-  ```
-* **Docker** e **Kind** instalados e em execução.
-* **kubectl** para gerenciamento de recursos do Kubernetes.
-* **mkcert** para geração de certificados SSL locais confiáveis:
-  ```sh
-  sudo apt install mkcert
-  mkcert -install
-  ```
+### Installation
 
-### Instalação
+```bash
+git clone https://github.com/alissonpef/content_steering.git
+cd content_steering
 
-1. Clone o repositório do projeto:
-   ```sh
-   git clone https://github.com/alissonpef/content_steering.git
-   ```
-2. Instale as dependências de Python do projeto de forma isolada com o `uv`:
-   ```sh
-   uv sync
-   ```
-3. Obtenha a pasta de dataset necessária:
-   * Baixe os arquivos do dataset do [Google Drive Link](https://drive.google.com/drive/folders/1_Mh1JDoRroikzJnjCsZ-Qgqdbx-XP78N?usp=sharing).
-   * Coloque a pasta baixada como `./dataset` no diretório raiz do projeto (de forma que o caminho para o manifesto do vídeo seja `./dataset/Eldorado/4sec/avc/manifest.mpd`).
-
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
-
-<!-- ARQUITETURA -->
-## Arquitetura
-
-O sistema é implantado de forma totalmente emulada e nativa dentro de um cluster Kubernetes rodando via Kind:
-
-```mermaid
-flowchart TD
-    classDef browser fill:#f9f9f9,stroke:#333,stroke-width:2px;
-    classDef proxy fill:#4caf50,stroke:#fff,stroke-width:2px,color:#fff;
-    classDef frontend fill:#ffeb3b,stroke:#f57f17,stroke-width:2px,color:#333;
-    classDef backend fill:#00bcd4,stroke:#fff,stroke-width:2px,color:#fff;
-    classDef storage fill:#607d8b,stroke:#fff,stroke-width:2px,color:#fff;
-
-    Browser("🌐 Navegador Cliente (Dash.js)"):::browser
-
-    subgraph Cluster ["☸️ Cluster Kubernetes (Kind)"]
-        Gateway{"🛡️ Nginx Gateway"}:::proxy
-
-        UI["💻 dash-client (UI Nginx)"]:::frontend
-        RL["🧠 steering-server (FastAPI)"]:::backend
-        
-        subgraph CDNNodes ["📦 Nós de Entrega CDN (Caddy)"]
-            direction LR
-            Node1[("Delivery Node 1")]:::storage
-            Node2[("Delivery Node 2")]:::storage
-            Node3[("Delivery Node 3")]:::storage
-        end
-    end
-
-    Browser -- "1. Carrega UI (localhost:5000/)" --> Gateway
-    Gateway -- "Rota: /" --> UI
-
-    Browser -- "2. Obtém Decisão (/steering/coords)" --> Gateway
-    Gateway -- "Rota: /steering" --> RL
-
-    Browser -- "3. Baixa Chunks (/nodeX/...)" --> Gateway
-    Gateway -- "Rota: /node[1-3]" --> CDNNodes
-    
-    RL -. "Sondas de Latência em Backgound" .-> CDNNodes
+# Install dependencies
+uv sync --all-extras --dev
 ```
 
-* **Nginx Gateway**: Atua como o ponto único de entrada do cluster (proxy reverso), roteando o tráfego e lidando com políticas de CORS.
-* **dash-client**: Servidor web que serve os arquivos estáticos da interface web e do player customizado do `dash.js`.
-* **steering-server**: O backend inteligente contendo os algoritmos de Aprendizado por Reforço e monitoramento de latência ativa e passiva.
-* **CDNNodes**: Nós de entrega (servidores Caddy) que armazenam os blocos do vídeo de simulação. Eles utilizam a ferramenta `tc` (Traffic Control) do kernel Linux para injetar latência, jitter e perturbações configuradas nos cenários de teste.
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+---
 
-<!-- USO -->
-## Uso
+## Usage
 
-Para interagir com o ambiente e executar as simulações, utilize os utilitários de infraestrutura e execução disponibilizados no repositório.
+```bash
+# Run the steering server locally (port 30500)
+uv run python -m src.steering.server -v
 
-### Inicializando o Ambiente Kubernetes
+# Serve the dash.js client on http://localhost:8000
+uv run python -m http.server 8000 --directory client
 
-1. Primeiro, gere os certificados HTTPS necessários localmente:
-   ```sh
-   uv run python tasks.py generate_certificates
-   ```
-2. Inicialize o cluster local do Kubernetes (Kind) e implante todos os manifestos de simulação:
-   ```sh
-   uv run python tasks.py setup_k8s
-   ```
-3. Acesse o painel de visualização no seu navegador local em:
-   * [http://localhost:5000](http://localhost:5000)
+# Run unit and integration tests
+uv run pytest tests/
 
-   *Caso a porta não esteja respondendo automaticamente, faça o redirecionamento manual da porta com o comando:*
-   ```sh
-   kubectl port-forward deployment/gateway 5000:80
-   ```
-
-4. Para destruir o cluster e interromper o ambiente de simulação:
-   ```sh
-   uv run python tasks.py stop_k8s
-   ```
-
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
-
-<!-- PIPELINE DE ANÁLISE -->
-## Pipeline de Análise
-
-O projeto conta com um script automatizado que executa toda a bateria de testes e compila os resultados para os diferentes modelos e cenários.
-
-### Orquestração Automatizada com Playwright
-
-Você pode orquestrar uma execução de simulação em lote completa executando o seguinte script:
-```sh
-uv run python scripts/run_all.py
+# Lint, format check, and type check
+uv run ruff check .
+uv run ruff format . --check
+uv run pyright
 ```
-Esse pipeline realiza as seguintes ações de forma automatizada:
-1. Roda as simulações do navegador cliente de forma *headless* via Playwright para cada algoritmo e cenário configurados.
-2. Copia os arquivos de log gerados internamente de dentro dos pods no Kubernetes para o host local.
-3. Agrega todos os arquivos de log brutos.
-4. Processa estatísticas de desempenho e gera gráficos comparativos de latência média, arrependimento acumulado (*cumulative regret*), acurácia de escolha ótima e gráficos de séries temporais das simulações.
-5. Gera um relatório em markdown consolidado chamado `analise_cenarios.md`.
 
-### Executando Módulos de Análise Manualmente
+For Kubernetes cluster setup and full experiment orchestration, see `tasks.py` and `scripts/run_all.py`.
 
-Caso prefira processar dados brutos que já estejam salvos no diretório local, você pode acionar os scripts de análise de forma independente:
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-* **Agregação de logs por estratégia e cenário:**
-  ```sh
-  uv run python analysis/aggregate_logs.py linucb --suffix_pattern _baseline
-  ```
-* **Geração de gráficos comparativos gerais (Latência e Regret):**
-  ```sh
-  uv run python analysis/plotting/generate_compare_graphs.py
-  ```
-* **Geração de gráficos de distribuição de escolha (Heatmaps):**
-  ```sh
-  uv run python analysis/plotting/generate_compare_graphs.py --metric dynamic_best_server_latency
-  ```
-* **Geração de gráficos de corridas de simulação individuais:**
-  ```sh
-  uv run python analysis/plotting/generate_graphs.py
-  ```
-* **Geração de boxplots estatísticos comparativos:**
-  ```sh
-  uv run python analysis/plotting/generate_boxplots.py
-  ```
+---
 
-Todos os resultados estruturados e figuras finais em formato pronto para artigos acadêmicos serão armazenados na pasta `data/results/`.
+## Project Structure
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+```text
+├── analysis/               # Log aggregation and Matplotlib/Seaborn plotting scripts
+├── assets/                 # Architecture diagram and logo
+├── client/                 # dash.js web player and telemetry dashboard
+├── config/                 # Strategy and simulation configuration (strategies.json)
+├── infra/
+│   ├── docker/             # Dockerfiles for steering, gateway, delivery-node, and client
+│   ├── k8s/                # Kubernetes manifests, kind config, and NGINX configs
+│   └── scripts/            # Cluster setup, teardown, and TLS cert generation scripts
+├── scripts/                # Automated experiment runner (run_all.py, experiment_config.yaml)
+├── src/steering/
+│   ├── strategies/         # Bandit, RL (PPO), and baseline CDN selection strategies
+│   ├── config.py           # Runtime and logging configuration
+│   ├── context.py          # Client context and movement state
+│   ├── dash_parser.py      # MPD manifest parser
+│   ├── logging_csv.py      # Experiment telemetry CSV logger
+│   ├── monitor.py          # Kubernetes node/pod monitor
+│   ├── network_emulator.py # Dynamic network impairment emulator
+│   ├── real_latency.py     # Node latency measurement
+│   └── server.py           # FastAPI steering server
+├── tests/                  # Unit and integration test suites
+├── LICENSE.txt             # MIT License
+├── pyproject.toml          # Dependencies, Ruff, and Pyright configuration
+├── tasks.py                # Local and K8s task runner helpers
+└── README.md               # Project documentation
+```
 
-<!-- CONTRIBUINDO -->
-## Contribuindo
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-Contribuições são o que tornam a comunidade open source um lugar tão incrível para aprender, inspirar e criar. Qualquer contribuição que você fizer será **muito apreciada**.
+---
 
-Se você tiver alguma sugestão que tornaria isso melhor, por favor faça o fork do repositório e crie um pull request. Você também pode simplesmente abrir uma issue com a tag "enhancement".
-Não se esqueça de dar uma estrela ao projeto! Obrigado novamente!
+## Contributing
 
-1. Faça o Fork do Projeto
-2. Crie a sua Branch de Funcionalidade (`git checkout -b feature/FuncionalidadeIncrivel`)
-3. Commit suas Mudanças (`git commit -m 'Adicione alguma FuncionalidadeIncrivel'`)
-4. Faça o Push para a Branch (`git push origin feature/FuncionalidadeIncrivel`)
-5. Abra um Pull Request
+Contributions are welcome. Follow the workflow below:
 
-### Principais contribuidores:
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/your-feature`)
+3. Run tests and linter checks to ensure everything passes
+4. Commit your changes (`git commit -m 'feat: add xyz support'`)
+5. Push to the branch (`git push origin feature/your-feature`)
+6. Open a **Pull Request**
+
+### Contributors
 
 <a href="https://github.com/alissonpef/content_steering/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=alissonpef/content_steering" alt="imagem de contribuidores" />
+  <img src="https://contrib.rocks/image?repo=alissonpef/content_steering" alt="Project Contributors" />
 </a>
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<!-- LICENÇA -->
-## Licença
+---
 
-Distribuído sob a Licença MIT. Veja `LICENSE.txt` para mais informações.
+## License
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+Distributed under the **MIT** License. See [`LICENSE.txt`](LICENSE.txt) for more information.
 
-<!-- CONTATO -->
-## Contato
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-Álisson Pereira Ferreira - alissonpef@gmail.com
+---
 
-Link do Projeto: [https://github.com/alissonpef/content_steering](https://github.com/alissonpef/content_steering)
+## Contact
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+**Álisson Pereira Ferreira**
 
-<!-- AGRADECIMENTOS -->
-## Agradecimentos
+- Email: [alissonpef@gmail.com](mailto:alissonpef@gmail.com)
+- LinkedIn: [linkedin.com/in/alisson-pereira-ferreira](https://www.linkedin.com/in/alisson-pereira-ferreira/)
+- GitHub: [@alissonpef](https://github.com/alissonpef)
 
-Este projeto baseia-se e expande os trabalhos dos seguintes repositórios:
-* [Content Steering Tutorial](https://github.com/robertovrf/content-steering-tutorial) — repositório base para a lógica inicial de desvio de fluxo.
-* [Content Steering K8s Simulator](https://github.com/pafev/content-steering-k8s-simulator) — base para o ecossistema de simulação distribuída em cluster Kubernetes local.
+Repository: [https://github.com/alissonpef/content_steering](https://github.com/alissonpef/content_steering)
 
-<p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
 
-<!-- MARKDOWN LINKS & IMAGES -->
+---
+
+Made with ❤️ by **Alisson Pereira**.
+
+<!-- MARKDOWN SHIELDS & URL REFERENCES -->
+
 [contributors-shield]: https://img.shields.io/github/contributors/alissonpef/content_steering.svg?style=for-the-badge
 [contributors-url]: https://github.com/alissonpef/content_steering/graphs/contributors
 [forks-shield]: https://img.shields.io/github/forks/alissonpef/content_steering.svg?style=for-the-badge
@@ -312,23 +216,21 @@ Este projeto baseia-se e expande os trabalhos dos seguintes repositórios:
 [stars-url]: https://github.com/alissonpef/content_steering/stargazers
 [issues-shield]: https://img.shields.io/github/issues/alissonpef/content_steering.svg?style=for-the-badge
 [issues-url]: https://github.com/alissonpef/content_steering/issues
-[license-shield]: https://img.shields.io/github/license/alissonpef/content_steering.svg?style=for-the-badge
-[license-url]: https://github.com/alissonpef/content_steering/blob/main/LICENSE.txt
+[license-shield]: https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge
+[license-url]: LICENSE.txt
 [linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
 [linkedin-url]: https://www.linkedin.com/in/alisson-pereira-ferreira/
-[product-screenshot]: assets/content_steering.png
-
-[Python-shield]: https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white
-[Python-url]: https://www.python.org/
-[FastAPI-shield]: https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white
-[FastAPI-url]: https://fastapi.tiangolo.com/
-[Kubernetes-shield]: https://img.shields.io/badge/kubernetes-%23326ce5.svg?style=for-the-badge&logo=kubernetes&logoColor=white
-[Kubernetes-url]: https://kubernetes.io/
-[Docker-shield]: https://img.shields.io/badge/docker-%230db7ed.svg?style=for-the-badge&logo=docker&logoColor=white
-[Docker-url]: https://www.docker.com/
-[Playwright-shield]: https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white
-[Playwright-url]: https://playwright.dev/
-[Nginx-shield]: https://img.shields.io/badge/nginx-%23009639.svg?style=for-the-badge&logo=nginx&logoColor=white
-[Nginx-url]: https://nginx.org/
-[Caddy-shield]: https://img.shields.io/badge/caddy-%230e1520.svg?style=for-the-badge&logo=caddy&logoColor=white
-[Caddy-url]: https://caddyserver.com/
+[python-shield]: https://img.shields.io/badge/Python-3.14-3776AB?style=for-the-badge&logo=python&logoColor=white
+[python-url]: https://www.python.org/
+[fastapi-shield]: https://img.shields.io/badge/FastAPI-0.136-009688?style=for-the-badge&logo=fastapi&logoColor=white
+[fastapi-url]: https://fastapi.tiangolo.com/
+[k8s-shield]: https://img.shields.io/badge/Kubernetes-kind-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white
+[k8s-url]: https://kubernetes.io/
+[docker-shield]: https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white
+[docker-url]: https://www.docker.com/
+[playwright-shield]: https://img.shields.io/badge/Playwright-1.60-2EAD33?style=for-the-badge&logo=playwright&logoColor=white
+[playwright-url]: https://playwright.dev/
+[pytest-shield]: https://img.shields.io/badge/pytest-9.x-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white
+[pytest-url]: https://docs.pytest.org/
+[ruff-shield]: https://img.shields.io/badge/Linter-Ruff-D7FF64?style=for-the-badge&logo=ruff&logoColor=black
+[ruff-url]: https://docs.astral.sh/ruff/
